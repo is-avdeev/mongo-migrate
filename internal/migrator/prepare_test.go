@@ -71,7 +71,7 @@ func makeJsonFiles(t *testing.T) {
 		},{
 			"database": "admin",
 			"arguments": [
-				{"key": "createUser", "value": "$serviceUser"},
+				{"key": "createUser", "value": "$normalUser"},
 				{"key": "pwd", "value": "$servicePassword"},
 				{"key": "roles", "values": []
 			}],
@@ -80,7 +80,7 @@ func makeJsonFiles(t *testing.T) {
 		},{
 			"database": "admin",
 			"arguments": [
-				{"key": "grantRolesToUser", "value": "$serviceUser"},
+				{"key": "grantRolesToUser", "value": "$normalUser"},
 				{"key": "roles", "values": [
 					{"key": "role", "value": "dbOwner"},
 					{"key": "db", "value": "notExistedDb"}

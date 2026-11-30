@@ -28,7 +28,7 @@ pkg/migrate/         Публичное API для импорта в други�
     {
       "database": "admin",
       "arguments": [
-        {"key": "createUser", "value": "$serviceUser"},
+        {"key": "createUser", "value": "$normalUser"},
         {"key": "pwd", "value": "$servicePassword"},
         {"key": "roles", "values": []}
       ],
@@ -69,7 +69,7 @@ go build -o mongo-migrate ./cmd/mongo-migrate
 | `-service-db` | `MONGO_MIGRATE_SERVICE_DB` | `migrations` |
 | `-service-collection` | `MONGO_MIGRATE_SERVICE_COLLECTION` | `history` |
 | `-admin-user` | `MONGO_MIGRATE_ADMIN_USER` | — |
-| `-service-user` | `MONGO_MIGRATE_SERVICE_USER` | — |
+| `-normal-user` | `MONGO_MIGRATE_NORMAL_USER` | — |
 | `-service-password` | `MONGO_MIGRATE_SERVICE_PASSWORD` | — |
 | `-auth-source` | `MONGO_MIGRATE_AUTH_SOURCE` | — |
 | `-auth-mechanism` | `MONGO_MIGRATE_AUTH_MECHANISM` | — |
@@ -109,7 +109,7 @@ err := migrate.RunMigrationsContext(ctx, db, "./migrations", migrate.Options{
 	ServiceDatabase:   "my_service",
 	ServiceCollection: "migration_history",
 	AdminUser:         "admin",
-	ServiceUser:       "service",
+	NormalUser:        "normal",
 	ServicePassword:   "secret",
 	Logger:            logger.Sugar(), // совместим с *zap.SugaredLogger
 })

@@ -73,7 +73,7 @@ func run(args []string) error {
 		ServiceDatabase:   cfg.ServiceDatabase,
 		ServiceCollection: cfg.ServiceCollection,
 		AdminUser:         cfg.AdminUser,
-		ServiceUser:       cfg.ServiceUser,
+		NormalUser:        cfg.NormalUser,
 		ServicePassword:   cfg.ServicePassword,
 		Logger:            logger,
 	})
