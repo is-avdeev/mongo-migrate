@@ -28,8 +28,8 @@ type Options struct {
 	ServiceCollection string
 	// AdminUser is substituted for $adminUser in migration files.
 	AdminUser string
-	// ServiceUser is substituted for $serviceUser in migration files.
-	ServiceUser string
+	// NormalUser is substituted for $normalUser in migration files.
+	NormalUser string
 	// ServicePassword is substituted for $servicePassword in migration files.
 	ServicePassword string
 	// Logger receives migration progress. Defaults to a no-op logger.

@@ -27,7 +27,7 @@ func TestMigrator(t *testing.T) {
 		DefaultDatabase:   "admin",
 		ServiceDatabase:   "migrations",
 		ServiceCollection: "history",
-		ServiceUser:       getEnvString(t, "MONGO_DB_MONGO_USERNAME", ""),
+		NormalUser:        getEnvString(t, "MONGO_DB_MONGO_USERNAME", ""),
 		ServicePassword:   getEnvString(t, "MONGO_DB_MONGO_PASSWORD", ""),
 		AdminUser:         getEnvString(t, "MONGO_MIGRATE_DB_USERNAME", ""),
 		Logger:            zap.NewExample().Sugar(),
