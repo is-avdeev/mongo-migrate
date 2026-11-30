@@ -27,7 +27,7 @@ type commandFile struct {
 }
 
 // readCommandFile reads and parses a migration file, substituting template
-// values ($adminUser, $normalUser, $servicePassword).
+// values ($adminUser, $normalUser, $normalPassword).
 func readCommandFile(filePath string, options Options) (*commandFile, error) {
 	filename := path.Base(filePath)
 	version, err := extractVersion(filename)
@@ -49,7 +49,7 @@ func readCommandFile(filePath string, options Options) (*commandFile, error) {
 	for _, c := range cs.Commands {
 		c.ReplaceArgumentsValues("$adminUser", options.AdminUser)
 		c.ReplaceArgumentsValues("$normalUser", options.NormalUser)
-		c.ReplaceArgumentsValues("$servicePassword", options.ServicePassword)
+		c.ReplaceArgumentsValues("$normalPassword", options.NormalPassword)
 
 		commands = append(commands, TaggedCommand{
 			Command: c,

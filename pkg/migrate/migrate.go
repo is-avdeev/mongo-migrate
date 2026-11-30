@@ -30,8 +30,8 @@ type Options struct {
 	AdminUser string
 	// NormalUser is substituted for $normalUser in migration files.
 	NormalUser string
-	// ServicePassword is substituted for $servicePassword in migration files.
-	ServicePassword string
+	// NormalPassword is substituted for $normalPassword in migration files.
+	NormalPassword string
 	// Logger receives migration progress. Defaults to a no-op logger.
 	Logger Logger
 }
@@ -86,7 +86,7 @@ func newMigrator(db *mongo.Database, opts Options) (*migrator.Migrator, error) {
 		ServiceCollection: opts.ServiceCollection,
 		AdminUser:         opts.AdminUser,
 		NormalUser:        opts.NormalUser,
-		ServicePassword:   opts.ServicePassword,
+		NormalPassword:    opts.NormalPassword,
 		Logger:            logger,
 	})
 }

@@ -74,7 +74,7 @@ func run(args []string) error {
 		ServiceCollection: cfg.ServiceCollection,
 		AdminUser:         cfg.AdminUser,
 		NormalUser:        cfg.NormalUser,
-		ServicePassword:   cfg.ServicePassword,
+		NormalPassword:    cfg.NormalPassword,
 		Logger:            logger,
 	})
 	if err != nil {
