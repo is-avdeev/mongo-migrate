@@ -30,7 +30,7 @@ type Config struct {
 	ServiceCollection string
 	AdminUser         string
 	NormalUser        string
-	ServicePassword   string
+	NormalPassword    string
 	AuthSource        string
 	AuthMechanism     string
 	Username          string
@@ -51,7 +51,7 @@ func Load() (*Config, error) {
 		ServiceCollection: env("MONGO_MIGRATE_SERVICE_COLLECTION", defaultServiceCollection),
 		AdminUser:         env("MONGO_MIGRATE_ADMIN_USER", ""),
 		NormalUser:        env("MONGO_MIGRATE_NORMAL_USER", ""),
-		ServicePassword:   env("MONGO_MIGRATE_SERVICE_PASSWORD", ""),
+		NormalPassword:    env("MONGO_MIGRATE_NORMAL_PASSWORD", ""),
 		AuthSource:        env("MONGO_MIGRATE_AUTH_SOURCE", ""),
 		AuthMechanism:     env("MONGO_MIGRATE_AUTH_MECHANISM", ""),
 		Username:          env("MONGO_MIGRATE_USERNAME", ""),
@@ -84,7 +84,7 @@ func (c *Config) BindFlags(fs *flag.FlagSet) {
 	fs.StringVar(&c.ServiceCollection, "service-collection", c.ServiceCollection, "collection for migration history")
 	fs.StringVar(&c.AdminUser, "admin-user", c.AdminUser, "value for the $adminUser template")
 	fs.StringVar(&c.NormalUser, "normal-user", c.NormalUser, "value for the $normalUser template")
-	fs.StringVar(&c.ServicePassword, "service-password", c.ServicePassword, "value for the $servicePassword template")
+	fs.StringVar(&c.NormalPassword, "normal-password", c.NormalPassword, "value for the $normalPassword template")
 	fs.StringVar(&c.AuthSource, "auth-source", c.AuthSource, "authentication database")
 	fs.StringVar(&c.AuthMechanism, "auth-mechanism", c.AuthMechanism, "authentication mechanism")
 	fs.StringVar(&c.Username, "username", c.Username, "connection username")

@@ -72,7 +72,7 @@ func makeJsonFiles(t *testing.T) {
 			"database": "admin",
 			"arguments": [
 				{"key": "createUser", "value": "$normalUser"},
-				{"key": "pwd", "value": "$servicePassword"},
+				{"key": "pwd", "value": "$normalPassword"},
 				{"key": "roles", "values": []
 			}],
 			"halt_on_error": true,

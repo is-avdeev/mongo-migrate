@@ -21,7 +21,7 @@
       "database": "admin",
       "arguments": [
         {"key": "createUser", "value": "$normalUser"},
-        {"key": "pwd", "value": "$servicePassword"},
+        {"key": "pwd", "value": "$normalPassword"},
         {"key": "roles", "values": []}
       ],
       "halt_on_error": true,
@@ -37,7 +37,7 @@
 - `halt_on_error` — прервать применение миграции при ошибке команды.
 - `ignored_errors` — список подстрок; если текст ошибки содержит любую из них,
   ошибка игнорируется.
-- `$adminUser`, `$normalUser`, `$servicePassword` — подставляются из
+- `$adminUser`, `$normalUser`, `$normalPassword` — подставляются из
   конфигурации.
 
 Применённые версии хранятся в служебной коллекции `history` базы `migrations`
